@@ -2714,7 +2714,7 @@ function Idm-SystemInfo {
         if ($connection_params.Credential) { $ou_params.Credential = $connection_params.Credential }
         $ou_params.Servers = @($domains | ForEach-Object { $_.RidRoleOwner.Name })
 
-        $organizational_units = @( Get-ADOrganizationalUnit-ADSI @ou_params -Properties @('distinguishedName', 'canonicalName') -LDAPFilter '*' | Sort-Object -Property 'canonicalName' | ForEach-Object { @{ display = $_.canonicalName; value = $_.distinguishedName } } )
+        $organizational_units = @( Get-ADOrganizationalUnit-ADSI @ou_params -IncludeContainers -Properties @('distinguishedName', 'canonicalName') -LDAPFilter '*' | Sort-Object -Property 'canonicalName' | ForEach-Object { @{ display = $_.canonicalName; value = $_.distinguishedName } } )
 
         @(
             @{
